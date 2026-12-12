@@ -7,7 +7,7 @@
     <title>My Claims | ReFound</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body data-require-auth>
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="index.html">ReFound</a>
@@ -16,30 +16,49 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
 
     <main class="container page">
       <header class="page-header">
-        <p class="eyebrow">Recovery workflow</p>
-        <h1>My claims</h1>
-        <p class="page-lead">Track the recovery claims you have submitted for lost or found items.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Recovery workflow</p>
+            <h1>My claims</h1>
+            <p class="page-lead">Track the recovery claims you have submitted for found items.</p>
+          </div>
+          <a class="btn btn-primary" href="found-items.html">Browse found items</a>
+        </div>
       </header>
 
-      <section id="claims-list" class="card">
-        <p class="empty-state">
-          Your submitted claims will be loaded here from the claims API in a later step.
-        </p>
+      <div class="toolbar">
+        <label for="claim-status-filter" class="muted" style="font-size: 0.9rem">Filter by status:</label>
+        <select id="claim-status-filter" data-claim-status aria-label="Filter claims by status">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+
+      <p class="result-summary" data-result-summary></p>
+
+      <section class="cards-stack" data-claims-list>
+        <p class="empty-state">Loading your claims...</p>
       </section>
+
+      <nav class="pagination" data-pagination aria-label="My claims pagination"></nav>
     </main>
 
     <footer class="site-footer">

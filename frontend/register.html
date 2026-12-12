@@ -16,14 +16,16 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
@@ -36,21 +38,28 @@
       </header>
 
       <section class="card form-card">
-        <form data-placeholder-form>
+        <form id="register-form" novalidate>
           <div class="form-group">
             <label for="register-name">Full name</label>
-            <input id="register-name" name="name" type="text" placeholder="Your full name" autocomplete="name" />
+            <input id="register-name" name="name" type="text" required minlength="2" placeholder="Your full name" autocomplete="name" />
           </div>
           <div class="form-group">
             <label for="register-email">University email</label>
-            <input id="register-email" name="email" type="email" placeholder="student@university.edu" autocomplete="email" />
+            <input id="register-email" name="email" type="email" required placeholder="student@university.edu" autocomplete="email" />
           </div>
           <div class="form-group">
             <label for="register-password">Password</label>
-            <input id="register-password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" />
+            <input id="register-password" name="password" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password" />
+          </div>
+          <div class="form-group">
+            <label for="register-confirm-password">Confirm password</label>
+            <input id="register-confirm-password" name="confirmPassword" type="password" required minlength="8" placeholder="Re-enter your password" autocomplete="new-password" />
           </div>
           <button class="btn btn-primary" type="submit">Register</button>
-          <p class="form-note">Registration will be implemented in a later step.</p>
+          <p class="form-message" data-form-message hidden></p>
+          <p class="form-note">
+            Already have an account? <a href="login.html" style="color: var(--blue); font-weight: 600">Login here</a>.
+          </p>
         </form>
       </section>
     </main>

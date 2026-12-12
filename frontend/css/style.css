@@ -400,3 +400,550 @@ th {
     margin-left: 0;
   }
 }
+
+/* =========================================================================
+   Application components (authentication, listings, claims, admin)
+   ========================================================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+/* Session-aware navigation */
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.nav-user-name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Status and role badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  background: #eef3f9;
+  color: #365170;
+  white-space: nowrap;
+}
+
+.badge-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-active,
+.badge-approved,
+.badge-found,
+.badge-type-found {
+  background: #e7f6ee;
+  color: #1f7a52;
+}
+
+.badge-claimed,
+.badge-pending {
+  background: #fff4e0;
+  color: #8a5600;
+}
+
+.badge-recovered {
+  background: #e8f0fb;
+  color: #2a5d9e;
+}
+
+.badge-rejected,
+.badge-lost,
+.badge-type-lost {
+  background: #fdecec;
+  color: #a83232;
+}
+
+.badge-category {
+  background: #f1f4f9;
+  color: #4a5d78;
+}
+
+.badge-role-admin {
+  background: #efe8fb;
+  color: #5b3aa0;
+}
+
+.badge-role-student {
+  background: #e8f0fb;
+  color: #2a5d9e;
+}
+
+/* Item cards */
+.item-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(24, 49, 83, 0.12);
+}
+
+.item-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.item-media {
+  height: 132px;
+  background: linear-gradient(135deg, #e9eff7, #d7e3f1);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.item-media .item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-initial {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #7d95b5;
+}
+
+.item-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-body h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.item-meta,
+.item-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Result summary and pagination */
+.result-summary {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-info {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* Forms and feedback */
+.form-message {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+}
+
+.form-message.is-error {
+  background: #fdecec;
+  color: #962d2d;
+}
+
+.form-message.is-success {
+  background: #e7f6ee;
+  color: #1f7a52;
+}
+
+.form-message.is-info {
+  background: #e8f0fb;
+  color: #2a5d9e;
+}
+
+.toolbar input[type="search"] {
+  flex: 1 1 220px;
+}
+
+/* Toasts */
+.toast-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+  max-width: min(360px, 92vw);
+}
+
+.toast {
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 15px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(16, 32, 52, 0.28);
+  font-size: 0.88rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-success {
+  background: #1f7a52;
+}
+
+.toast-error {
+  background: #9b2c2c;
+}
+
+.toast.is-hiding {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Claims */
+.claim-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: var(--surface);
+}
+
+.claim-card + .claim-card {
+  margin-top: 14px;
+}
+
+.claim-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.claim-item-link {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.claim-explanation {
+  margin: 12px 0;
+  color: #3b4b63;
+  background: #f8fafd;
+  border-left: 3px solid #c9ddf0;
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+}
+
+.claim-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Item details */
+.detail-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-title {
+  margin: 10px 0 8px;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+  padding: 16px;
+  background: #f8fafd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.detail-meta dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.detail-meta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.detail-section {
+  margin-top: 24px;
+}
+
+.detail-section h3 {
+  margin: 0 0 10px;
+}
+
+.detail-footer {
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.info-box {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f8fafd;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.info-box h3 {
+  margin: 0 0 6px;
+}
+
+/* Buttons and tables in the application */
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+.btn-danger {
+  background: #b23b3b;
+  color: #fff;
+}
+
+.table-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+select[data-report-status] {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 0.82rem;
+  background: #fff;
+}
+
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stat-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .stat-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .stat-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .claim-header {
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================================
+   Final polish: keyboard focus, shared form controls, small-screen layout
+   ========================================================================= */
+
+/* One visible focus ring for every interactive element. :where() keeps the
+   specificity at zero, so the existing component rules still win. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* The nav toggle and page buttons are the only controls without a hover
+   state of their own. */
+.nav-toggle:hover,
+.page-btn:not([disabled]):hover {
+  border-color: var(--blue);
+  color: var(--navy);
+}
+
+.btn[disabled],
+.page-btn[disabled] {
+  cursor: not-allowed;
+}
+
+/* Standalone inputs outside .form-group (toolbar filters, admin controls)
+   so every control in the app looks the same. */
+.input {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.input:focus {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(57, 117, 168, 0.15);
+}
+
+/* The semantic wrapper around a single item report. */
+.detail {
+  display: block;
+}
+
+/* Tables scroll sideways instead of squashing their columns. .table-wrap
+   already clips the overflow; the minimum width is what makes it scroll. */
+.table-wrap table {
+  min-width: 520px;
+}
+
+@media (max-width: 620px) {
+  /* Filter bars and table toolbars stack instead of cramming onto one line. */
+  .toolbar,
+  .table-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar > *,
+  .table-actions > * {
+    width: 100%;
+  }
+
+  /* The search box grows along the main axis, which is now vertical, so its
+     flex-basis has to be cleared or it renders 220px tall. */
+  .toolbar input[type="search"] {
+    flex: 0 0 auto;
+  }
+
+  /* Inside a table row the action buttons stay side by side. */
+  td.table-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  td.table-actions > * {
+    width: auto;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toast-stack {
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -16,14 +16,16 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
@@ -64,6 +66,16 @@
               Submit a claim for an item and let administrators verify ownership.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section class="container page" style="padding-top: 40px">
+        <div class="section-head">
+          <h2>Recently found on campus</h2>
+          <a class="btn btn-secondary btn-sm" href="found-items.html">View all found items</a>
+        </div>
+        <div class="item-grid" data-recent-items>
+          <p class="empty-state">Loading recent found items...</p>
         </div>
       </section>
     </main>

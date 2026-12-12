@@ -16,29 +16,38 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
 
     <main class="container page">
-      <header class="page-header">
-        <p class="eyebrow">Item information</p>
-        <h1>Item details</h1>
-        <p class="page-lead">Full details for the selected lost or found item.</p>
-      </header>
+      <section class="card" data-item-details>
+        <p class="empty-state">Loading item details...</p>
+      </section>
 
-      <section id="item-details" class="card">
-        <p class="empty-state">
-          Item details will be loaded here using the item id in the page URL.
+      <section class="card form-card" data-claim-section hidden style="margin-top: 20px">
+        <h2>Claim this item</h2>
+        <p class="page-lead" style="margin-bottom: 16px">
+          Explain how you can verify ownership (unique marks, serial number, or contents). An administrator will review your claim.
         </p>
+        <form id="claim-form" novalidate>
+          <div class="form-group">
+            <label for="claim-explanation">Ownership details</label>
+            <textarea id="claim-explanation" name="explanation" required minlength="10" maxlength="1000" placeholder="Describe distinguishing features or contents that prove this item is yours."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Submit claim</button>
+          <p class="form-message" data-form-message hidden></p>
+        </form>
       </section>
     </main>
 

@@ -7,7 +7,7 @@
     <title>Admin Dashboard | ReFound</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body data-require-auth data-require-role="admin">
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="index.html">ReFound</a>
@@ -16,42 +16,111 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
 
-    <main class="container page">
+    <main class="container page" data-admin-dashboard>
       <header class="page-header">
-        <p class="eyebrow">Administrator area</p>
-        <h1>Admin dashboard</h1>
-        <p class="page-lead">Manage reports, verify claims, and monitor campus recovery statistics.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Administrator area</p>
+            <h1>Admin dashboard</h1>
+            <p class="page-lead">Review claims, manage reports, and monitor campus recovery statistics.</p>
+          </div>
+          <button class="btn btn-secondary" type="button" data-admin-refresh>Refresh data</button>
+        </div>
       </header>
 
-      <section class="stat-grid">
+      <section class="stat-grid stat-grid-4">
         <article class="card stat-card">
           <span class="stat-label">Total reports</span>
-          <strong class="stat-value">--</strong>
+          <strong class="stat-value" data-stat-value="totalReports">--</strong>
         </article>
         <article class="card stat-card">
           <span class="stat-label">Pending claims</span>
-          <strong class="stat-value">--</strong>
+          <strong class="stat-value" data-stat-value="pendingClaims">--</strong>
         </article>
         <article class="card stat-card">
           <span class="stat-label">Recovered items</span>
-          <strong class="stat-value">--</strong>
+          <strong class="stat-value" data-stat-value="recoveredItems">--</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Recovery rate</span>
+          <strong class="stat-value" data-stat-value="recoveryRate">--</strong>
+        </article>
+      </section>
+
+      <section class="stat-grid" style="margin-top: 18px">
+        <article class="card stat-card">
+          <span class="stat-label">Active items</span>
+          <strong class="stat-value" data-stat-value="activeItems">--</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Claimed (pending review)</span>
+          <strong class="stat-value" data-stat-value="claimedItems">--</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Registered users</span>
+          <strong class="stat-value" data-stat-value="totalUsers">--</strong>
         </article>
       </section>
 
       <section class="card" style="margin-top: 20px">
-        <h2>Recent reports</h2>
+        <div class="section-head">
+          <div>
+            <h2>Claim review</h2>
+            <p class="muted" data-admin-claims-count></p>
+          </div>
+          <select class="input" data-admin-claim-status aria-label="Filter claims by status">
+            <option value="pending">Pending claims</option>
+            <option value="approved">Approved claims</option>
+            <option value="rejected">Rejected claims</option>
+            <option value="">All claims</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Claimant</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-admin-claims>
+              <tr><td colspan="5"><p class="empty-state">Loading claims...</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="pagination" data-admin-claims-pagination aria-label="Admin claims pagination"></nav>
+      </section>
+
+      <section class="card" style="margin-top: 20px">
+        <div class="section-head">
+          <h2>Report moderation</h2>
+          <div class="table-actions">
+            <input class="input" type="search" data-admin-report-search placeholder="Search reports..." aria-label="Search reports" />
+            <select class="input" data-admin-report-status aria-label="Filter reports by status">
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="claimed">Claimed</option>
+              <option value="recovered">Recovered</option>
+            </select>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -59,18 +128,56 @@
                 <th>Item</th>
                 <th>Type</th>
                 <th>Status</th>
-                <th>Reported by</th>
+                <th>Reporter</th>
+                <th>Claims</th>
+                <th>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td colspan="4">
-                  <p class="empty-state">Administrator data will appear here after implementation.</p>
-                </td>
-              </tr>
+            <tbody data-admin-reports>
+              <tr><td colspan="6"><p class="empty-state">Loading reports...</p></td></tr>
             </tbody>
           </table>
         </div>
+        <nav class="pagination" data-admin-reports-pagination aria-label="Admin reports pagination"></nav>
+      </section>
+
+      <section class="card" style="margin-top: 20px">
+        <h2>Recovery by category</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total items</th>
+                <th>Recovered</th>
+                <th>Recovery rate</th>
+              </tr>
+            </thead>
+            <tbody data-category-stats>
+              <tr><td colspan="4"><p class="empty-state">Loading statistics...</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 20px">
+        <h2>Users</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody data-admin-users>
+              <tr><td colspan="4"><p class="empty-state">Loading users...</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="pagination" data-admin-users-pagination aria-label="Admin users pagination"></nav>
       </section>
     </main>
 

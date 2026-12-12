@@ -1,0 +1,21 @@
+{
+  "name": "refound",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReFound - Smart Campus Lost & Found System. Root launcher: delegates to the backend, which serves the REST API and the static frontend.",
+  "scripts": {
+    "start": "npm --prefix backend run start",
+    "dev": "npm --prefix backend run dev",
+    "test": "npm --prefix backend run test && npm --prefix backend run test:startup",
+    "status": "node scripts/status.js",
+    "stop": "node scripts/stop.js",
+    "restart": "node scripts/stop.js && npm --prefix backend run start",
+    "bootstrap:admin": "npm --prefix backend run bootstrap:admin",
+    "install:all": "npm --prefix backend install && npm --prefix database install",
+    "test:api": "npm --prefix backend run test",
+    "test:startup": "npm --prefix backend run test:startup"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

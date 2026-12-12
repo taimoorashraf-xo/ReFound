@@ -16,27 +16,34 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
 
     <main class="container page">
       <header class="page-header">
-        <p class="eyebrow">Lost reports</p>
-        <h1>Lost items</h1>
-        <p class="page-lead">Browse belongings reported lost by students on campus.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Lost reports</p>
+            <h1>Lost items</h1>
+            <p class="page-lead">Browse belongings reported lost by students on campus.</p>
+          </div>
+          <a class="btn btn-primary" href="report-item.html?type=lost">Report lost item</a>
+        </div>
       </header>
 
-      <form class="toolbar" data-placeholder-form>
-        <input type="search" name="search" placeholder="Search lost items" aria-label="Search lost items" />
+      <form class="toolbar" id="items-filter-form">
+        <input type="search" name="search" placeholder="Search by item name, description, or location" aria-label="Search lost items" />
         <select name="category" aria-label="Filter by category">
           <option value="">All categories</option>
           <option value="electronics">Electronics</option>
@@ -45,14 +52,22 @@
           <option value="bags">Bags</option>
           <option value="other">Other</option>
         </select>
+        <select name="status" aria-label="Filter by status">
+          <option value="active">Active</option>
+          <option value="recovered">Recovered</option>
+          <option value="all">All statuses</option>
+        </select>
         <button class="btn btn-primary" type="submit">Search</button>
+        <button class="btn btn-secondary" type="button" data-reset-filters>Reset</button>
       </form>
 
-      <section id="lost-items-list" class="card">
-        <p class="empty-state">
-          Lost item listings will be loaded here from the items API in a later step.
-        </p>
+      <p class="result-summary" data-result-summary></p>
+
+      <section class="item-grid" data-items-list data-type="lost">
+        <p class="empty-state">Loading lost items...</p>
       </section>
+
+      <nav class="pagination" data-pagination aria-label="Lost items pagination"></nav>
     </main>
 
     <footer class="site-footer">

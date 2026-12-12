@@ -7,7 +7,7 @@
     <title>Dashboard | ReFound</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body data-require-auth>
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="index.html">ReFound</a>
@@ -16,43 +16,72 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
 
-    <main class="container page">
+    <main class="container page" data-dashboard>
       <header class="page-header">
-        <p class="eyebrow">Student area</p>
-        <h1>Dashboard</h1>
-        <p class="page-lead">An overview of your reports, claims, and recovery activity.</p>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Student area</p>
+            <h1>Dashboard</h1>
+            <p class="page-lead">An overview of your reports, claims, and recovery activity.</p>
+          </div>
+          <div class="table-actions">
+            <a class="btn btn-primary" href="report-item.html">Report an item</a>
+            <a class="btn btn-secondary" href="found-items.html">Browse found items</a>
+          </div>
+        </div>
       </header>
 
-      <section class="stat-grid">
+      <section class="stat-grid stat-grid-4">
         <article class="card stat-card">
           <span class="stat-label">My lost reports</span>
-          <strong class="stat-value">--</strong>
+          <strong class="stat-value" data-stat-value="lost">--</strong>
         </article>
         <article class="card stat-card">
           <span class="stat-label">My found reports</span>
-          <strong class="stat-value">--</strong>
+          <strong class="stat-value" data-stat-value="found">--</strong>
         </article>
         <article class="card stat-card">
-          <span class="stat-label">Open claims</span>
-          <strong class="stat-value">--</strong>
+          <span class="stat-label">Pending claims</span>
+          <strong class="stat-value" data-stat-value="pendingClaims">--</strong>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Recovered items</span>
+          <strong class="stat-value" data-stat-value="recovered">--</strong>
         </article>
       </section>
 
       <section class="card" style="margin-top: 20px">
-        <h2>Recent activity</h2>
-        <p class="empty-state">Dashboard data will appear here once the backend is implemented.</p>
+        <div class="section-head">
+          <h2>My recent reports</h2>
+          <a class="btn btn-secondary btn-sm" href="report-item.html">New report</a>
+        </div>
+        <div data-recent-reports>
+          <p class="empty-state">Loading your reports...</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 20px">
+        <div class="section-head">
+          <h2>My recent claims</h2>
+          <a class="btn btn-secondary btn-sm" href="my-claims.html">View all claims</a>
+        </div>
+        <div data-recent-claims>
+          <p class="empty-state">Loading your claims...</p>
+        </div>
       </section>
     </main>
 
@@ -65,5 +94,6 @@
 
     <script src="js/api.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
   </body>
 </html>

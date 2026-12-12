@@ -7,7 +7,7 @@
     <title>Report Item | ReFound</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body>
+  <body data-require-auth>
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="index.html">ReFound</a>
@@ -16,14 +16,16 @@
           <li><a href="index.html" data-nav-link>Home</a></li>
           <li><a href="lost-items.html" data-nav-link>Lost Items</a></li>
           <li><a href="found-items.html" data-nav-link>Found Items</a></li>
-          <li><a href="report-item.html" data-nav-link>Report Item</a></li>
-          <li><a href="my-claims.html" data-nav-link>My Claims</a></li>
-          <li><a href="dashboard.html" data-nav-link>Dashboard</a></li>
-          <li><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
+          <li data-auth-only hidden><a href="report-item.html" data-nav-link>Report Item</a></li>
+          <li data-auth-only hidden><a href="my-claims.html" data-nav-link>My Claims</a></li>
+          <li data-auth-only hidden><a href="dashboard.html" data-nav-link>Dashboard</a></li>
+          <li data-admin-only hidden><a href="admin-dashboard.html" data-nav-link>Admin</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html" data-nav-link>Login</a>
-          <a class="btn btn-primary" href="register.html" data-nav-link>Register</a>
+          <span class="nav-user" data-nav-user hidden></span>
+          <a class="btn btn-ghost" href="login.html" data-nav-link data-guest-only>Login</a>
+          <a class="btn btn-primary" href="register.html" data-nav-link data-guest-only>Register</a>
+          <button class="btn btn-secondary" type="button" data-logout hidden>Logout</button>
         </div>
       </nav>
     </header>
@@ -36,21 +38,21 @@
       </header>
 
       <section class="card form-card">
-        <form data-placeholder-form>
+        <form id="report-form" novalidate>
           <div class="form-group">
             <label for="report-type">Report type</label>
-            <select id="report-type" name="type">
+            <select id="report-type" name="type" required>
               <option value="lost">Lost item</option>
               <option value="found">Found item</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="report-title">Item title</label>
-            <input id="report-title" name="title" type="text" placeholder="e.g. Black wireless earbuds" />
+            <label for="report-name">Item name</label>
+            <input id="report-name" name="itemName" type="text" required minlength="3" maxlength="120" placeholder="e.g. Black wireless earbuds" />
           </div>
           <div class="form-group">
             <label for="report-category">Category</label>
-            <select id="report-category" name="category">
+            <select id="report-category" name="category" required>
               <option value="electronics">Electronics</option>
               <option value="documents">Documents</option>
               <option value="keys">Keys</option>
@@ -60,18 +62,22 @@
           </div>
           <div class="form-group">
             <label for="report-location">Location</label>
-            <input id="report-location" name="location" type="text" placeholder="e.g. Main Library, 2nd floor" />
+            <input id="report-location" name="location" type="text" required minlength="2" maxlength="120" placeholder="e.g. Main Library, 2nd floor" />
           </div>
           <div class="form-group">
             <label for="report-date">Date</label>
-            <input id="report-date" name="date" type="date" />
+            <input id="report-date" name="date" type="date" required />
           </div>
           <div class="form-group">
             <label for="report-description">Description</label>
-            <textarea id="report-description" name="description" placeholder="Describe the item, colour, marks, and any helpful details."></textarea>
+            <textarea id="report-description" name="description" required minlength="10" maxlength="1000" placeholder="Describe the item, colour, marks, and any helpful details."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="report-image">Image URL (optional)</label>
+            <input id="report-image" name="imageUrl" type="url" maxlength="500" placeholder="https://example.com/item-photo.jpg" />
           </div>
           <button class="btn btn-primary" type="submit">Submit report</button>
-          <p class="form-note">Item reporting will be implemented in a later step.</p>
+          <p class="form-message" data-form-message hidden></p>
         </form>
       </section>
     </main>

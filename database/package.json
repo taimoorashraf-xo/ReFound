@@ -5,10 +5,17 @@
   "description": "MongoDB schemas, indexes, seed data, and demonstration queries for ReFound.",
   "scripts": {
     "validate": "node schema/validators.js",
+    "verify:validators": "node schema/verify-validators.js",
     "indexes": "node indexes/indexes.js",
+    "verify:indexes": "node indexes/verify-indexes.js",
     "seed": "node seed/seed.js",
     "explain": "node queries/explain.js",
-    "aggregation": "node queries/aggregation.js"
+    "aggregation": "node queries/aggregation.js",
+    "transactions": "node queries/transactions.js",
+    "concurrency": "node queries/concurrency.js",
+    "roles": "node queries/roles.js",
+    "pagination": "node queries/pagination.js",
+    "setup": "npm run validate && npm run indexes && npm run seed"
   },
   "dependencies": {
     "mongoose": "^8.9.5"
