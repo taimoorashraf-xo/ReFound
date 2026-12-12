@@ -9,11 +9,7 @@ node_modules/
 # Build output
 dist/
 build/
-dist-ssr/
 coverage/
-
-# Vite cache
-.vite/
 
 # Logs
 *.log

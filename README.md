@@ -1,27 +1,14 @@
-# ReFound — Smart Campus Lost & Found System
+# ReFound - Smart Campus Lost & Found System
 
 > **Lost something? Find your way back to it.**
 
-ReFound is a Smart Campus Lost & Found System that lets university students
-report lost belongings, report found belongings, search for items, and submit
-recovery claims. Administrators manage reports, verify claims, and monitor
-recovery statistics.
+ReFound is a university ADBMS project that lets students report lost
+belongings, report found belongings, search listings, and submit recovery
+claims. Administrators manage reports, verify claims, and monitor recovery
+statistics.
 
-**Current Status: Initial Project Setup — Application Functionality Not Yet Implemented.**
-
-This repository contains the project structure, configuration, dependencies, and
-documentation only. Features are placeholders for the implementation phase.
-
----
-
-## Objectives
-
-- Give students one place to report lost and found belongings.
-- Help owners discover and reclaim their items through a clear claim workflow.
-- Give administrators tools to manage reports, verify claims, and monitor recovery.
-- Demonstrate a complete, well-structured full-stack application backed by MongoDB,
-  including validation, indexing, query optimization, aggregation, transactions,
-  concurrency handling, role-based access control, and pagination at scale.
+**Current Status: Project structure and configuration only. Application
+functionality is not implemented yet.**
 
 ---
 
@@ -29,13 +16,15 @@ documentation only. Features are placeholders for the implementation phase.
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React.js, Vite |
-| Routing | React Router DOM |
-| HTTP client | Axios |
-| Styling | Tailwind CSS |
-| Backend | Node.js, Express.js (JavaScript) |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Frontend requests | Fetch API |
+| Backend | Node.js, Express.js |
 | Database | MongoDB (local), Mongoose |
-| Planned authentication | JWT, bcrypt |
+| Authentication (planned) | JWT, bcrypt |
+| Configuration | dotenv, cors |
+
+There is no frontend framework and no build step. Each page is a standalone
+HTML file that loads shared CSS and JavaScript.
 
 ---
 
@@ -43,77 +32,111 @@ documentation only. Features are placeholders for the implementation phase.
 
 ```text
 ReFound/
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   │   ├── common/
-│   │   │   ├── layout/
-│   │   │   └── dashboard/
-│   │   ├── pages/
-│   │   │   ├── auth/
-│   │   │   ├── student/
-│   │   │   └── admin/
-│   │   ├── services/
-│   │   ├── context/
-│   │   ├── hooks/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── .env.example
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
-├── backend/
-│   ├── config/          # db.js (Mongoose connection)
-│   ├── models/          # User, Item, Claim (placeholders)
-│   ├── controllers/     # auth, item, claim, admin (placeholders)
-│   ├── routes/          # auth, item, claim, admin (placeholders)
-│   ├── middleware/      # authMiddleware, roleMiddleware (placeholders)
-│   ├── services/        # reserved for business services
-│   ├── utils/           # reserved for shared helpers
-│   ├── scripts/         # reserved for MongoDB demonstration scripts
-│   ├── app.js
-│   ├── server.js
-│   ├── .env.example
-│   └── package.json
-├── docs/
-│   └── PROJECT_REQUIREMENTS.md
-├── .gitattributes
-├── .gitignore
-└── README.md
+|
++-- frontend/
+|   +-- index.html
+|   +-- login.html
+|   +-- register.html
+|   +-- dashboard.html
+|   +-- lost-items.html
+|   +-- found-items.html
+|   +-- report-item.html
+|   +-- item-details.html
+|   +-- my-claims.html
+|   +-- admin-dashboard.html
+|   +-- css/
+|   |   +-- style.css
+|   +-- js/
+|   |   +-- api.js
+|   |   +-- app.js
+|   |   +-- auth.js
+|   |   +-- items.js
+|   |   +-- claims.js
+|   |   +-- admin.js
+|   +-- assets/
+|       +-- images/
+|
++-- backend/
+|   +-- server.js
+|   +-- app.js
+|   +-- package.json
+|   +-- .env
+|   +-- .env.example
+|   +-- config/db.js
+|   +-- routes/
+|   |   +-- authRoutes.js
+|   |   +-- itemRoutes.js
+|   |   +-- claimRoutes.js
+|   |   +-- adminRoutes.js
+|   +-- controllers/
+|   |   +-- authController.js
+|   |   +-- itemController.js
+|   |   +-- claimController.js
+|   |   +-- adminController.js
+|   +-- middleware/auth.js
+|   +-- models/
+|   |   +-- User.js
+|   |   +-- Item.js
+|   |   +-- Claim.js
+|   +-- utils/
+|
++-- database/
+|   +-- package.json
+|   +-- schema/validators.js
+|   +-- indexes/indexes.js
+|   +-- seed/seed.js
+|   +-- queries/explain.js
+|   +-- queries/aggregation.js
+|
++-- docs/PROJECT_REQUIREMENTS.md
++-- README.md
++-- .gitignore
 ```
+
+The three main folders have separate responsibilities:
+
+- `frontend/` - everything related to the user interface.
+- `backend/` - API, authentication, routes, controllers, and app logic.
+- `database/` - MongoDB validators, indexes, seed data, and demonstration queries.
+
+Database demonstration scripts are intentionally kept out of the backend
+application code.
 
 ---
 
-## Requirements
+## Prerequisites
 
-- Node.js (LTS or current) and npm
+- Node.js and npm
 - MongoDB installed and running locally
 - Git (for version control)
+- Optional: VS Code Live Server extension for serving the frontend separately
 
 ---
 
-## Installation
+## Local MongoDB
 
-From the repository root:
+- Local MongoDB is used. MongoDB Atlas is not used.
+- Connection string: `mongodb://127.0.0.1:27017/refound`
+- Database name: `refound`
+- The local installation is already configured as a single-node replica set
+  named `rs0` with a writable primary. This supports multi-document
+  transactions. Do not change this configuration.
 
-```bash
-cd frontend
-npm install
+Check the Windows service:
 
-cd ../backend
-npm install
+```powershell
+Get-Service MongoDB
 ```
+
+No sample data, collections, or indexes are created during this setup.
 
 ---
 
 ## Environment configuration
 
-Environment files are **not** committed. Copy the examples and adjust locally.
+The real environment file is local only and must never be committed.
 
-Backend — copy `backend/.env.example` to `backend/.env`:
+`backend/.env` (already created locally, ignored by Git):
 
 ```env
 PORT=5000
@@ -121,91 +144,109 @@ MONGODB_URI=mongodb://127.0.0.1:27017/refound
 JWT_SECRET=replace_with_a_local_secret
 ```
 
-Frontend — copy `frontend/.env.example` to `frontend/.env` if you need to
-override the API URL:
-
-```env
-VITE_API_BASE_URL=http://localhost:5000/api
-```
-
-If `backend/.env` is absent, the backend falls back to the local MongoDB URI
-above and port `5000`.
-
----
-
-## Local MongoDB
-
-- This project uses a **local MongoDB** instance, not MongoDB Atlas.
-- Connection string: `mongodb://127.0.0.1:27017/refound`
-- The MongoDB service is expected to run on `127.0.0.1:27017`.
-- The local instance is configured as a **single-node replica set (`rs0`)**,
-  which supports multi-document transactions.
-- No sample data, collections, or indexes are created during setup.
-
-Check the service on Windows:
+`backend/.env.example` is committed as a template. Copy it on any new machine:
 
 ```powershell
-Get-Service MongoDB
+Copy-Item backend\.env.example backend\.env
 ```
-
-If transactions are unavailable later, see
-[`docs/PROJECT_REQUIREMENTS.md`](docs/PROJECT_REQUIREMENTS.md) for the planned
-replica set requirements.
 
 ---
 
-## Running the frontend
+## Install dependencies
 
-```bash
-cd frontend
-npm run dev
+Backend:
+
+```powershell
+cd backend
+npm install
 ```
 
-Vite serves the app at `http://localhost:5173`. The landing page shows the
-ReFound name and tagline.
+Database demonstration scripts (only needed before running them):
+
+```powershell
+cd database
+npm install
+```
+
+The frontend has no dependencies and no install step.
 
 ---
 
-## Running the backend
+## Start the backend
 
-```bash
+```powershell
 cd backend
 npm run dev
 ```
 
-The API listens at `http://localhost:5000` and exposes:
+The backend starts on `http://localhost:5000`.
 
-```http
-GET /api/health
+Health check:
+
+```text
+GET http://localhost:5000/api/health
 ```
 
-Example response:
+Expected response:
 
 ```json
 { "status": "ok", "message": "ReFound backend is running" }
 ```
 
-The backend starts even if MongoDB is temporarily unavailable, so the health
-endpoint always responds.
+The backend also serves the plain frontend as static files, so you can open:
+
+```text
+http://localhost:5000/
+```
+
+This makes the frontend and API available from the same origin.
+
+---
+
+## Start the frontend separately (optional)
+
+To serve only the frontend, open `frontend/index.html` with VS Code Live Server
+(typically `http://127.0.0.1:5500`). The frontend uses the absolute API base URL
+`http://localhost:5000/api`, and CORS is enabled on the backend, so both servers
+can run separately.
+
+You can override the API URL before loading `js/api.js` if needed:
+
+```html
+<script>
+  window.REFOUND_API_URL = 'http://localhost:5000/api'
+</script>
+```
+
+---
+
+## Database demonstration scripts
+
+These scripts are placeholders and will be implemented one at a time later.
+
+```powershell
+cd database
+npm run validate      # $jsonSchema validation demonstration
+npm run indexes       # single-field and compound/unique indexes
+npm run seed          # generate 10,000+ sample documents
+npm run explain       # explain("executionStats") comparison
+npm run aggregation   # $match, $group, $sort, $lookup
+```
 
 ---
 
 ## The eight mandatory MongoDB requirements
 
-Full details are in [`docs/PROJECT_REQUIREMENTS.md`](docs/PROJECT_REQUIREMENTS.md).
+Full checklist: [`docs/PROJECT_REQUIREMENTS.md`](docs/PROJECT_REQUIREMENTS.md)
 
-1. **`$jsonSchema` validation** — reject invalid documents at the database level.
-2. **Single-field index and compound or unique index** — improve lookups and
-   enforce uniqueness.
-3. **Query optimization with `.explain("executionStats")`** — prove indexed plans
-   reduce documents examined.
-4. **Aggregation pipeline** — `$match`, `$group`, `$sort`, and `$lookup` for admin
-   statistics and joined views.
-5. **Multi-document transactions** — commit and rollback across collections.
-6. **Concurrency handling** — atomic conditional updates prevent double actions.
-7. **Role-based access control** — separate student and admin permissions.
-8. **10,000+ sample documents, pagination, and projection** — realistic scale with
-   efficient, paged responses.
+1. `$jsonSchema` validation that rejects invalid documents.
+2. Single-field index and compound or unique index.
+3. Query optimization with `explain("executionStats")`.
+4. Aggregation pipeline using `$match`, `$group`, `$sort`, and `$lookup`.
+5. Multi-document transactions with commit and rollback.
+6. Concurrency handling with atomic conditional updates.
+7. Student and admin role-based access control.
+8. At least 10,000 documents, pagination, and projection.
 
 All eight are **planned, not implemented**.
 
@@ -213,7 +254,16 @@ All eight are **planned, not implemented**.
 
 ## Development status
 
-**Initial project setup complete.** The structure, configuration, documentation,
-and dependencies are in place. Models, controllers, routes, authentication,
-database operations, seed scripts, and the UI remain placeholders to be built
-during development.
+**Structure ready, functionality not implemented.**
+
+The following are intentionally left as placeholders:
+
+- Login and registration
+- JWT authentication and password hashing
+- Item CRUD operations
+- Claim submission and approval
+- Admin functionality
+- MongoDB validators and indexes
+- Aggregation, transactions, and concurrency handling
+- Seed data and pagination
+- AI-based item matching

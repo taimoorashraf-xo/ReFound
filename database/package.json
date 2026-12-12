@@ -1,0 +1,16 @@
+{
+  "name": "refound-database",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MongoDB schemas, indexes, seed data, and demonstration queries for ReFound.",
+  "scripts": {
+    "validate": "node schema/validators.js",
+    "indexes": "node indexes/indexes.js",
+    "seed": "node seed/seed.js",
+    "explain": "node queries/explain.js",
+    "aggregation": "node queries/aggregation.js"
+  },
+  "dependencies": {
+    "mongoose": "^8.9.5"
+  }
+}
